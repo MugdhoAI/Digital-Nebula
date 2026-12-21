@@ -21,6 +21,8 @@ Then open http://localhost:8000/nebula.html
 - Pointer: move to rotate and change speed, touch works too
 - Arrow keys: nudge the rotation speed
 - Space or the Pause button: pause and resume
+- R or the Reset view button: clear rotation and speed offsets
+- With reduced motion enabled in your system, the nebula starts paused on one static frame
 - The animation also pauses while the tab is hidden, and the rotation eases back to base speed when the pointer leaves the window
 
 ## Tests
