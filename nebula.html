@@ -42,7 +42,7 @@
         <p>Move your pointer to rotate & change speed. Touch works too.</p>
         <p>Arrow keys nudge the spin, Space pauses.</p>
         <p id="particle-count">15,000 particles</p>
-        <button id="pause-button" type="button">Pause</button>
+        <button id="pause-button" type="button" aria-pressed="false">Pause</button>
         <button id="reset-button" type="button">Reset view</button>
     </div>
     <div id="canvas-container"></div>
@@ -165,7 +165,9 @@
 
         function updatePauseButton() {
             const pauseButton = document.getElementById('pause-button');
-            if (pauseButton) pauseButton.textContent = paused ? 'Resume' : 'Pause';
+            if (!pauseButton) return;
+            pauseButton.textContent = paused ? 'Resume' : 'Pause';
+            pauseButton.setAttribute('aria-pressed', String(paused));
         }
 
         function togglePause() {

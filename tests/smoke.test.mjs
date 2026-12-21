@@ -135,3 +135,8 @@ test('reset view button and R key clear rotation and offsets', () => {
 test('resize ignores a zero size viewport', () => {
     assert.match(html, /if \(width <= 0 \|\| height <= 0\) return;/);
 });
+
+test('pause button exposes its state with aria-pressed', () => {
+    assert.match(html, /id="pause-button" type="button" aria-pressed="false"/);
+    assert.match(html, /setAttribute\('aria-pressed', String\(paused\)\)/);
+});
