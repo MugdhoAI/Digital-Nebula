@@ -212,7 +212,9 @@
 
         // Pausing has two independent causes: the user asked for it, or
         // the tab is hidden. The loop only runs when neither applies.
-        let paused = false;
+        // Respect reduced motion: start paused with one static frame
+        // rendered below, so the nebula is visible but not moving.
+        let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let hiddenPaused = false;
         // Id of the pending animation frame, or null when no frame is
         // pending. Browsers keep a frame queued while the tab is hidden,
@@ -257,6 +259,8 @@
             renderer.render(scene, camera);
         }
 
+        updatePauseButton();
+        if (paused) renderer.render(scene, camera);
         startAnimation();
     </script>
 </body>

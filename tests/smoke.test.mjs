@@ -120,3 +120,8 @@ test('rotation is scaled by clamped frame delta', () => {
     assert.match(html, /Math\.min\(clock\.getDelta\(\), 0\.05\)/);
     assert.match(html, /rotation\.y \+= \(0\.12 \+ \(targetX \* 3\)\) \* delta/);
 });
+
+test('reduced motion starts paused with a static frame', () => {
+    assert.match(html, /prefers-reduced-motion: reduce/);
+    assert.match(html, /if \(paused\) renderer\.render\(scene, camera\);/);
+});
