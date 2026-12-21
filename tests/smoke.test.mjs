@@ -115,3 +115,8 @@ test('holding Space does not toggle pause repeatedly', () => {
     assert.match(html, /if \(!event\.repeat\) togglePause\(\);/);
     assert.match(html, /event\.code\.startsWith\('Arrow'\)/);
 });
+
+test('rotation is scaled by clamped frame delta', () => {
+    assert.match(html, /Math\.min\(clock\.getDelta\(\), 0\.05\)/);
+    assert.match(html, /rotation\.y \+= \(0\.12 \+ \(targetX \* 3\)\) \* delta/);
+});

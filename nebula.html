@@ -208,6 +208,7 @@
 
         // 6. ANIMATION LOOP
         const clock = new THREE.Clock();
+        let elapsedTime = 0;
 
         // Pausing has two independent causes: the user asked for it, or
         // the tab is hidden. The loop only runs when neither applies.
@@ -236,14 +237,18 @@
                 return;
             }
             animationFrameId = requestAnimationFrame(animate);
-            const elapsedTime = clock.getElapsedTime();
+            // Clamp the step so returning from a long pause does not
+            // jump the rotation, and scale by elapsed seconds so a
+            // 120 Hz display does not spin twice as fast as 60 Hz.
+            const delta = Math.min(clock.getDelta(), 0.05);
+            elapsedTime += delta;
 
             targetX = (mouseX + keyX) * 0.001;
             targetY = (mouseY + keyY) * 0.001;
 
-            // Rotation interaction with easing
-            particlesMesh.rotation.y += 0.002 + (targetX * 0.05); // Base speed + mouse influence
-            particlesMesh.rotation.x += (targetY * 0.05);
+            // Per second rates matching the old per frame values at 60 fps
+            particlesMesh.rotation.y += (0.12 + (targetX * 3)) * delta;
+            particlesMesh.rotation.x += (targetY * 3) * delta;
 
             // Gentle "breathing" scale effect
             const scale = 1 + Math.sin(elapsedTime * 0.5) * 0.05;
