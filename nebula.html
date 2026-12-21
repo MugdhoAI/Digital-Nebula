@@ -43,6 +43,7 @@
         <p>Arrow keys nudge the spin, Space pauses.</p>
         <p id="particle-count">15,000 particles</p>
         <button id="pause-button" type="button">Pause</button>
+        <button id="reset-button" type="button">Reset view</button>
     </div>
     <div id="canvas-container"></div>
 
@@ -182,6 +183,7 @@
                 return;
             }
             if (event.code.startsWith('Arrow')) event.preventDefault();
+            if (event.code === 'KeyR' && !event.repeat) resetView();
             if (event.code === 'ArrowLeft') keyX = Math.max(-KEY_LIMIT, keyX - KEY_STEP);
             if (event.code === 'ArrowRight') keyX = Math.min(KEY_LIMIT, keyX + KEY_STEP);
             if (event.code === 'ArrowUp') keyY = Math.max(-KEY_LIMIT, keyY - KEY_STEP);
@@ -189,6 +191,21 @@
         });
 
         document.getElementById('pause-button').addEventListener('click', togglePause);
+
+        function resetView() {
+            mouseX = 0;
+            mouseY = 0;
+            keyX = 0;
+            keyY = 0;
+            targetX = 0;
+            targetY = 0;
+            particlesMesh.rotation.set(0, 0, 0);
+            particlesMesh.scale.set(1, 1, 1);
+            // While paused no frame is coming, so draw the reset state.
+            if (!isRunning()) renderer.render(scene, camera);
+        }
+
+        document.getElementById('reset-button').addEventListener('click', resetView);
 
         window.addEventListener('resize', () => {
             windowHalfX = window.innerWidth / 2;

@@ -125,3 +125,9 @@ test('reduced motion starts paused with a static frame', () => {
     assert.match(html, /prefers-reduced-motion: reduce/);
     assert.match(html, /if \(paused\) renderer\.render\(scene, camera\);/);
 });
+
+test('reset view button and R key clear rotation and offsets', () => {
+    assert.match(html, /id="reset-button"/);
+    assert.match(html, /function resetView\(\)/);
+    assert.match(html, /event\.code === 'KeyR'/);
+});
