@@ -46,6 +46,17 @@
         <button id="reset-button" type="button">Reset view</button>
     </div>
     <div id="canvas-container"></div>
+    <p id="load-fallback" hidden>Digital Nebula could not start. Check your connection, then reload. It needs WebGL and the Three.js CDN.</p>
+    <noscript><p>Digital Nebula needs JavaScript enabled.</p></noscript>
+    <script>
+        // The module below sets this flag once setup succeeds. If the
+        // CDN or WebGL fails, show a message instead of a black page.
+        setTimeout(() => {
+            if (!window.__digitalNebulaStarted) {
+                document.getElementById('load-fallback').hidden = false;
+            }
+        }, 8000);
+    </script>
 
     <!-- Import Three.js from CDN -->
     <script type="module">
@@ -283,6 +294,7 @@
             renderer.render(scene, camera);
         }
 
+        window.__digitalNebulaStarted = true;
         updatePauseButton();
         if (paused) renderer.render(scene, camera);
         startAnimation();

@@ -140,3 +140,9 @@ test('pause button exposes its state with aria-pressed', () => {
     assert.match(html, /id="pause-button" type="button" aria-pressed="false"/);
     assert.match(html, /setAttribute\('aria-pressed', String\(paused\)\)/);
 });
+
+test('a fallback message shows if the nebula never starts', () => {
+    assert.match(html, /id="load-fallback" hidden/);
+    assert.match(html, /__digitalNebulaStarted = true/);
+    assert.match(html, /<noscript>/);
+});
