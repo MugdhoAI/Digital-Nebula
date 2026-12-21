@@ -110,3 +110,8 @@ test('the module script parses', () => {
     writeFileSync(file, match[1]);
     execFileSync(process.execPath, ['--check', file], { encoding: 'utf8' });
 });
+
+test('holding Space does not toggle pause repeatedly', () => {
+    assert.match(html, /if \(!event\.repeat\) togglePause\(\);/);
+    assert.match(html, /event\.code\.startsWith\('Arrow'\)/);
+});

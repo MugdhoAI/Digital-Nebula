@@ -176,9 +176,12 @@
         document.addEventListener('keydown', (event) => {
             if (event.code === 'Space') {
                 event.preventDefault();
-                togglePause();
+                // Holding Space fires repeated keydowns, toggling pause
+                // many times a second. Only the first press counts.
+                if (!event.repeat) togglePause();
                 return;
             }
+            if (event.code.startsWith('Arrow')) event.preventDefault();
             if (event.code === 'ArrowLeft') keyX = Math.max(-KEY_LIMIT, keyX - KEY_STEP);
             if (event.code === 'ArrowRight') keyX = Math.min(KEY_LIMIT, keyX + KEY_STEP);
             if (event.code === 'ArrowUp') keyY = Math.max(-KEY_LIMIT, keyY - KEY_STEP);
